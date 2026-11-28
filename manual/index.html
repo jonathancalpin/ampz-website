@@ -74,7 +74,7 @@
     <a href="../index.html" class="back-link">&larr; Back to Ampz</a>
 
     <h1>Ampz User Manual</h1>
-    <p class="effective-date">Version 1.9.2 — LNH Enterprises LLC</p>
+    <p class="effective-date">Version 1.9.3 — LNH Enterprises LLC</p>
     <p class="intro">This page covers every feature in Ampz. Prefer a printable copy? <a href="../Ampz-User-Manual.pdf" target="_blank">Download the full PDF manual</a>.</p>
 
     <div class="content-cta">
@@ -93,6 +93,7 @@
       <li><a href="#drum-loops">Drum Loops</a></li>
       <li><a href="#tuner">Tuner</a></li>
       <li><a href="#live">Live Performance and Stomps</a></li>
+      <li><a href="#levels">Levels</a></li>
       <li><a href="#midi">MIDI</a></li>
       <li><a href="#controller-feedback">Controller Feedback</a></li>
       <li><a href="#mapping-files">Mapping Files and Controller Profiles</a></li>
@@ -120,7 +121,7 @@
     <p>The algorithm bar above the knobs cycles the <strong>output mode</strong> — Raw (untouched model output), Normalized (levels every model to consistent loudness, the default), or Calibrated (matches real-world gain staging, adding an Input Cal knob and Cal In toggle) — plus Gate, EQ, and Bypass toggles for the slot.</p>
 
     <h2 id="effects-chain">Effects Chain</h2>
-    <p>A full pedalboard on your phone: 16 drag-to-reorder slots, 17 effect types across 10 categories, all running natively on iOS with studio-grade DSP. Tap a slot to select it, double-tap an empty slot to open the Effect Browser, flick up or down to bypass, or long-press and drag to reorder. The <strong>IN</strong> tab opens the Chain Overview and the <strong>OUT</strong> tab shows whether the rig is feeding mono or stereo. A DSP badge under the toolbar opens a per-pedal cost panel with a benchmark of every NAM model in your library.</p>
+    <p>A full pedalboard on your phone: 16 drag-to-reorder slots, 18 effect types across 11 categories, all running natively on iOS with studio-grade DSP. Tap a slot to select it, double-tap an empty slot to open the Effect Browser, flick up or down to bypass, or long-press and drag to reorder. The <strong>IN</strong> tab opens the Chain Overview and the <strong>OUT</strong> tab shows whether the rig is feeding mono or stereo. A DSP badge under the toolbar opens a per-pedal cost panel with a benchmark of every NAM model in your library.</p>
     <table>
       <tr><th>Category</th><th>Effects</th></tr>
       <tr><td>Dynamics</td><td>Noise Gate, Compressor, Limiter</td></tr>
@@ -133,6 +134,7 @@
       <tr><td>Reverb</td><td>Room, Hall, Plate, Spring, Z-Verb</td></tr>
       <tr><td>Delay</td><td>Digital, Tape Echo, BBD</td></tr>
       <tr><td>Cabinet / IR</td><td>IR Loader — single or dual cab, imports from Files or Tone3000</td></tr>
+      <tr><td>Utility</td><td>Volume pedal — Level, Heel and Toe levels (Heel down to Mute), audio or linear taper; map an expression pedal's CC to Level</td></tr>
     </table>
     <p>Delay, tremolo, and chorus support tempo sync to the global BPM (quarter, eighth, dotted-eighth, sixteenth, and triplet subdivisions). Reverb and delay support spillover ("Effect Trails" in Settings) so tails decay naturally through a bypass or preset switch instead of cutting off abruptly.</p>
 
@@ -169,6 +171,9 @@
 
     <h2 id="live">Live Performance and Stomps</h2>
     <p>Live Performance mode is the stage view: an oversized preset readout with foot-sized chevrons, the BPM, eight scene pads, and a 2×5 grid of <strong>stomps</strong>. A stomp is a virtual footswitch that belongs to Ampz rather than to a slot, so the same switch can mean "the drive pedal" in every preset. By default stomp 1 drives slot 1 through stomp 10 and slot 10; long-press a cell to assign it a name and a target: one pedal, every pedal of a kind (with a lane filter and All or First), or a lane switch (Path A, Path B, Path A/B toggle), for this preset only or for all presets. When the rig is split an amber <strong>PATH</strong> pad jumps the crossfade between lanes A and B. The screen stays awake while Live mode is open.</p>
+
+    <h2 id="levels">Levels</h2>
+    <p>Tap the meters under the toolbar to open the <strong>Levels</strong> panel: the two device-level controls every amp modeller has. <strong>Input</strong> trims the interface signal before anything hears it (the amp, the tuner and the IN meter), so you can match guitars and interfaces and leave the amp's own Input knob where the preset put it. <strong>Output</strong> is the master after everything Ampz plays, chain, looper and drum loops, before the OUT meter. Both range -24 to +24 dB, are stored on the device rather than in presets, and never move when you switch presets. The panel's two clip dots stay lit until you tap them, and Auto Calibrate lives here too: calibrate with Input where you play, then use Input to bring your level to the sweet-spot marker.</p>
 
     <h2 id="midi">MIDI</h2>
     <p>Ampz organizes MIDI control into five mapping tiers, each with a different identity model:</p>
@@ -212,10 +217,10 @@
     <p>Loading a file gives it every CC it names: any older mapping on one of those CCs, in any tier, is replaced. CCs the file does not mention are left alone, so a second pedal's mappings survive. Open an <code>.ampzmidi</code> file in Ampz from Files, Mail or a share sheet, or tap a built-in profile under <strong>Controller Profiles</strong> in MIDI settings. <strong>Export stomp and action mappings</strong> in the same section writes your current tiers to a file you can share or keep. Ampz ships one profile, <strong>MIDI Captain Mini 6 (Ampz layout)</strong>: ten stomps on the Captain's stomp switches in Toggle mode, Tap, Tuner, the looper's Rec, Play, Stop, Undo and Clear, and Scene Up and Down.</p>
 
     <h2 id="tone3000">Tone3000</h2>
-    <p>Tone3000 is a community platform for NAM models and cabinet IRs, integrated directly into Ampz's model and IR browsers. Each capture shows as a rich card with cover art, capture count, contributor handle, and download/favorite stats. Browse/Favorites segmented controls and category chips (Amps, Full Rigs, Pedals, Outboard) narrow the list, and a sort menu offers Trending, Newest, Oldest, or Most Downloaded. A single capture can include multiple file variants (different cabs, mic positions, room takes) — pick exactly the ones you want before downloading; they land in your library with cover thumbnails pre-populated.</p>
+    <p>Tone3000 is a community platform for NAM models and cabinet IRs, integrated directly into Ampz's model and IR browsers. Each capture shows as a rich card with cover art, capture count, contributor handle, and download/favorite stats. Browse/Favorites segmented controls and category chips named as on the TONE3000 site (Amp + Cab, Amp Head, Pedal, Outboard, Spaces, Experimental; Cabinet and Spaces in the IR browser) narrow the list, and a sort menu offers Trending, Newest, Oldest, or Most Downloaded. A single capture can include multiple file variants (different cabs, mic positions, room takes) — pick exactly the ones you want before downloading; they land in your library with cover thumbnails pre-populated.</p>
 
     <h2 id="auv3-plugin">The Ampz AUv3 Plugin</h2>
-    <p>Ampz also ships as an Audio Unit v3 (AUv3) effect plugin (type <code>aufx ampz LHNE</code>), embedded inside the app and automatically available to any AUv3 host once Ampz is installed — no separate download. It runs the same DSP engine as the standalone app: the complete 16-slot effects chain with split lanes, the Mix block and scenes, per-slot multi-NAM, host-tempo sync for time-based effects, and a named, host-automatable parameter tree that also exposes the Scene and Mix controls.</p>
+    <p>Ampz also ships as an Audio Unit v3 (AUv3) effect plugin (type <code>aufx ampz LHNE</code>), embedded inside the app and automatically available to any AUv3 host once Ampz is installed — no separate download. It runs the same DSP engine as the standalone app: the complete 16-slot effects chain with split lanes, the Mix block and scenes, per-slot multi-NAM, host-tempo sync for time-based effects, and a named, host-automatable parameter tree that also exposes the Scene and Mix controls. Its global <strong>Input</strong> and <strong>Output</strong> are the same device-level controls as the app's Levels panel: Input trims the whole rig before the chain (with or without an amp slot), Output is the master after it, and each amp slot keeps its own Input knob for the amp's drive. A project saved by a version before 1.9.3 reloads at the same loudness.</p>
     <p>Because the plugin runs at the host's sample rate, Ampz brackets the chain with a high-quality resampler so the neural models always run at their native rate — any host rate works. Load it in <strong>AUM</strong>, <strong>Loopy Pro</strong>, or <strong>GarageBand for iOS</strong> by adding an AUv3 effect insert and choosing Ampz from the LNH Enterprises LLC manufacturer group. Force-quit the standalone app first — it claims the audio input and can block the plugin from receiving signal.</p>
     <p>Models, IRs, and presets are shared between the app and the plugin via the same on-device library, the plugin can save a rig back into that library, and saving your host project stores the entire rig (chain, signal path, scenes, NAM model references, IR references) so it recalls exactly as you left it. See the dedicated <a href="../auv3-amp-modeler/">AUv3 amp modeler page</a> for more detail.</p>
 
