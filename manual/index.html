@@ -94,6 +94,8 @@
       <li><a href="#tuner">Tuner</a></li>
       <li><a href="#live">Live Performance and Stomps</a></li>
       <li><a href="#midi">MIDI</a></li>
+      <li><a href="#controller-feedback">Controller Feedback</a></li>
+      <li><a href="#mapping-files">Mapping Files and Controller Profiles</a></li>
       <li><a href="#tone3000">Tone3000</a></li>
       <li><a href="#auv3-plugin">The Ampz AUv3 Plugin</a></li>
     </ul>
@@ -179,6 +181,35 @@
       <tr><td>Action Mappings</td><td>App action</td><td>Global actions — Tap Tempo, Tuner, Preset Up/Down, Scene 1–8 and Up/Down, Path A/B, looper transport</td></tr>
     </table>
     <p>All mapping types use the same MIDI Learn flow: tap Learn, move the controller, and Ampz captures the CC automatically. Ampz also supports MIDI Program Change (switches presets 0–99) and Bluetooth MIDI pairing for wireless controllers and foot switches.</p>
+
+    <h2 id="controller-feedback">Controller Feedback</h2>
+    <p>Ampz also talks back. With <strong>Send state to controllers</strong> on (the default), every connected MIDI device receives the true state of the rig, so a footswitch with LEDs or a display follows the loaded preset the way a floorboard follows its own switches:</p>
+    <ul>
+      <li><strong>Stomp CCs:</strong> each stomp with a learned CC is sent with the value 0 (off), 64 (mixed, some pedals in the group on) or 127 (on). A path stomp sends 127 when the Mix favours lane B.</li>
+      <li><strong>Action CCs:</strong> learned Scene actions send 127 for the active scene and 0 for the others; learned looper actions report recording, overdubbing, playing, stopped, undo, half speed and reverse.</li>
+      <li><strong>Program Change:</strong> the preset number whenever it changes.</li>
+      <li><strong>Names and colours:</strong> a short SysEx frame per stomp carrying its colour family and the pedal's name, plus one for the preset name, for controllers whose firmware can show text. The colour follows the kind of pedal the stomp points at in the current preset. A stomp that matches nothing in the preset is sent blank, exactly as its Live cell shows only its number.</li>
+    </ul>
+    <p>Ampz sends only what changed, and resends everything when a controller appears, when a preset loads, when the app starts, when a controller asks for it and when you tap <strong>Sync controllers now</strong>. Output is paced so a pedal reached through a 5-pin DIN link, including a Bluetooth-to-DIN adapter, keeps up. <strong>Output channel</strong> sets the channel on the CCs and Program Changes Ampz sends; receive stays on all channels. Ampz never acts on its own echo. The bottom of the section shows which MIDI output devices Ampz is sending to, how many messages it has sent since launch and when a controller last asked for a sync, so a silent pedal can be traced from the phone.</p>
+    <p>The frame, for firmware authors: <code>F0 7D 41 7A 01 &lt;type&gt; &lt;index&gt; &lt;length&gt; &lt;payload&gt; F7</code>, with type <code>01</code> a stomp label (index = stomp 0 to 9; one colour byte, then up to 12 ASCII characters), <code>03</code> the preset name (up to 24 characters), <code>7E</code> the hello reply and <code>7F</code> the hello request a controller sends to ask for a full resend. The length byte lets firmware reject a frame damaged in transit. Colour byte: 0 none, 1 dynamics, 2 drive, 3 amplifier, 4 modulation, 5 pitch, 6 filter, 7 wah, 8 reverb, 9 delay, 10 cabinets, 11 utility. A PySwitch configuration for the PaintAudio MIDI Captain Mini 6 that uses all of this ships in the Ampz PySwitch fork.</p>
+    <p>A second, simpler pedal is a good home for preset and scene changes: give four of its switches CCs of your choice and learn them to Preset Up, Preset Down, Scene Up and Scene Down in Action Mappings. If it has an expression input, learn its CC to a pedal parameter such as the wah position.</p>
+
+    <h2 id="mapping-files">Mapping Files and Controller Profiles</h2>
+    <p>The stomp and action tiers for one controller can live in a file, so a board is set up in a tap instead of twenty MIDI Learn rounds. The file is plain JSON with the extension <code>.ampzmidi</code>:</p>
+    <pre><code>{
+  "version": 1,
+  "name": "My board",
+  "stompMappings": [
+    { "ccNumber": 83, "stompIndex": 0 },
+    { "ccNumber": 82, "stompIndex": 1, "mode": "latch" }
+  ],
+  "actionMappings": [
+    { "ccNumber": 85, "action": "tapTempo" },
+    { "ccNumber": 60, "action": "looperRecord" }
+  ]
+}</code></pre>
+    <p><code>stompIndex</code> is the stomp number 0 to 9, <code>mode</code> is <code>toggle</code> (the default, for footswitches that always send 127) or <code>latch</code>, and <code>action</code> is any Action Mapping name written as one word: <code>tapTempo</code>, <code>tuner</code>, <code>presetUp</code>, <code>presetDown</code>, <code>sceneUp</code>, <code>sceneDown</code>, <code>scene1</code> to <code>scene8</code>, <code>looperRecord</code>, <code>looperPlay</code>, <code>looperStop</code>, <code>looperUndo</code>, <code>looperClear</code>, <code>looperReverse</code>, <code>looperHalfSpeed</code> (add <code>2</code> for loop 2), <code>looperStopAll</code>, <code>pathA</code>, <code>pathB</code>, <code>pathToggle</code>.</p>
+    <p>Loading a file gives it every CC it names: any older mapping on one of those CCs, in any tier, is replaced. CCs the file does not mention are left alone, so a second pedal's mappings survive. Open an <code>.ampzmidi</code> file in Ampz from Files, Mail or a share sheet, or tap a built-in profile under <strong>Controller Profiles</strong> in MIDI settings. <strong>Export stomp and action mappings</strong> in the same section writes your current tiers to a file you can share or keep. Ampz ships one profile, <strong>MIDI Captain Mini 6 (Ampz layout)</strong>: ten stomps on the Captain's stomp switches in Toggle mode, Tap, Tuner, the looper's Rec, Play, Stop, Undo and Clear, and Scene Up and Down.</p>
 
     <h2 id="tone3000">Tone3000</h2>
     <p>Tone3000 is a community platform for NAM models and cabinet IRs, integrated directly into Ampz's model and IR browsers. Each capture shows as a rich card with cover art, capture count, contributor handle, and download/favorite stats. Browse/Favorites segmented controls and category chips (Amps, Full Rigs, Pedals, Outboard) narrow the list, and a sort menu offers Trending, Newest, Oldest, or Most Downloaded. A single capture can include multiple file variants (different cabs, mic positions, room takes) — pick exactly the ones you want before downloading; they land in your library with cover thumbnails pre-populated.</p>
